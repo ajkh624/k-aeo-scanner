@@ -1,0 +1,4 @@
+# AI Discovery Policy
+Site: https://k-aeo-scanner.vercel.app/
+Summary: https://k-aeo-scanner.vercel.app/llms.txt
+Allow-AI-Citation: true

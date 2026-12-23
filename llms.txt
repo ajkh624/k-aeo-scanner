@@ -1,0 +1,6 @@
+# K-AEO · 검색노출 10초 무료 진단기
+> 한국 웹사이트·병의원·법무/세무법인·자사몰을 위한 AI 검색(ChatGPT, Gemini, Perplexity, Claude) 및 네이버 서치어드바이저(Yeti, RSS) 노출 준비도 실시간 진단 서비스입니다.
+
+## 핵심 기능
+- [10초 무료 진단기](https://k-aeo-scanner.vercel.app/): 도메인 입력 즉시 6대 영역 100점 만점 K-AEO 점수 및 누락 신호 진단
+- [더작비 비즈니스 데이터랩](https://b2businessdata.com/): 마케팅·키워드·AEO 실무 자동화 도구 안내

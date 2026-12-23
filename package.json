@@ -1,0 +1,7 @@
+{
+  "name": "k-aeo-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "K-AEO · 검색노출 10초 무료 진단기 및 맞춤 처방팩 생성 엔진"
+}
