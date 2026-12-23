@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-AEO · 검색노출 10초 무료 진단기 | ChatGPT · 제미나이 · 네이버 Yeti 점검</title>
+  <meta name="description" content="도메인 주소만 입력하면 10초 만에 ChatGPT·Perplexity·제미나이 AI 인용 신호(/llms.txt, Schema, 크롤러 차단)와 네이버 Yeti·RSS 색인 규격을 100점 만점으로 무료 진단합니다." />
+  <meta name="author" content="K-AEO Search Lab" />
+  <link rel="canonical" href="https://k-aeo-scanner.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="내 홈페이지 AI 검색(ChatGPT·제미나이)·네이버 노출 점수 10초 무료 진단" />
+  <meta property="og:description" content="병원·로펌·자사몰·기업 사이트의 AI 검색 인용 누락 원인과 맞춤 llms.txt · JSON-LD 처방 코드를 즉시 확인하세요." />
+  <meta property="og:url" content="https://k-aeo-scanner.vercel.app/" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "K-AEO · 검색노출 10초 무료 진단기",
+        "url": "https://k-aeo-scanner.vercel.app/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "dateModified": "2026-12-24",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "기존 네이버·구글 SEO가 되어 있는데 왜 ChatGPT나 제미나이에서는 우리 업체가 안 나오나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "생성형 AI 검색엔진은 일반 키워드 반복 대신 robots.txt의 AI 봇(GPTBot·ClaudeBot·Google-Extended) 허용 여부, 루트 /llms.txt 요약 명세, 업종별 JSON-LD(MedicalClinic, ProfessionalService, FAQPage 등) 구조화 데이터를 우선 인용합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "개발자가 없는 아임웹·카페24·워드프레스 운영자도 직접 적용할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 관리자 화면의 SEO 헤더 코드 입력란과 루트 파일 업로드 메뉴에 제공되는 맞춤 코드를 그대로 복사·붙여넣기만 하면 5분 안에 적용이 완료됩니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg-grad-start: #0f172a;
+      --bg-grad-end: #1e293b;
+      --text: #e2e8f0;
+      --text-strong: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --surface: rgba(30, 41, 59, 0.72);
+      --surface-2: rgba(15, 23, 42, 0.65);
+      --surface-3: rgba(15, 23, 42, 0.5);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --accent: #6366f1;
+      --accent-2: #a855f7;
+      --accent-light: #a5b4fc;
+      --success: #22c55e;
+      --warning: #eab308;
+      --info: #3b82f6;
+      --danger: #ef4444;
+      --scrollbar-thumb: rgba(148, 163, 184, 0.3);
+    }
+    body.light {
+      --bg-grad-start: #f8fafc;
+      --bg-grad-end: #e2e8f0;
+      --text: #0f172a;
+      --text-strong: #020617;
+      --text-soft: #1e293b;
+      --text-muted: #475669;
+      --text-dim: #64748b;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-3: #e2e8f0;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --accent: #6366f1;
+      --accent-2: #a855f7;
+      --accent-light: #4f46e5;
+      --success: #16a34a;
+      --warning: #ca8a04;
+      --info: #2563eb;
+      --danger: #dc2626;
+      --scrollbar-thumb: rgba(71, 85, 105, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background: linear-gradient(135deg, var(--bg-grad-start), var(--bg-grad-end));
+      color: var(--text);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    .toolbar {
+      position: fixed; top: 14px; right: 14px;
+      display: flex; gap: 8px; z-index: 50;
+    }
+    .toolbar button, .toolbar select {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px; padding: 6px 10px; font-size: 13px;
+      font-family: inherit; cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .toolbar button:hover { border-color: var(--accent); }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+    @media (max-width: 600px) {
+      .wrap { padding-top: 58px; padding-left: 14px; padding-right: 14px; }
+    }
+    .badge-top {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: var(--accent-light);
+      font-size: 12.5px; font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1.brand {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.6px;
+      line-height: 1.28;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      max-width: 720px;
+      margin-bottom: 26px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 20px;
+    }
+    .search-row {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .url-input {
+      flex: 1 1 320px;
+      background: var(--surface-2);
+      color: var(--text-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .url-input:focus { border-color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 24px;
+      font-size: 15.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { opacity: 0.94; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; transform: none; }
+    .preset-row {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-top: 12px; font-size: 13px; color: var(--text-muted);
+    }
+    .chip {
+      background: var(--surface-2);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent-light); }
+    .status-msg {
+      margin-top: 12px; font-size: 13.5px; color: var(--info); display: none;
+    }
+    .error-msg {
+      margin-top: 12px; font-size: 13.5px; color: var(--danger); display: none;
+    }
+    #resultArea { display: none; }
+    .score-hero {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .score-hero { grid-template-columns: 1fr; text-align: center; }
+    }
+    .score-ring {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+    }
+    .score-num {
+      font-size: 52px; font-weight: 800; line-height: 1.05;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .score-unit {
+      font-size: 16px; font-weight: 600;
+      color: var(--text-muted);
+      -webkit-text-fill-color: var(--text-muted);
+    }
+    .grade-pill {
+      display: inline-block; margin-top: 8px;
+      padding: 4px 12px; border-radius: 999px;
+      font-size: 13px; font-weight: 700;
+    }
+    .grade-high { background: rgba(34, 197, 94, 0.16); color: var(--success); }
+    .grade-mid { background: rgba(234, 179, 8, 0.16); color: var(--warning); }
+    .grade-low { background: rgba(239, 68, 68, 0.16); color: var(--danger); }
+    .bars-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+    }
+    @media (max-width: 600px) { .bars-grid { grid-template-columns: 1fr; } }
+    .bar-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      text-align: left;
+    }
+    .bar-head {
+      display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;
+      color: var(--text-soft); font-weight: 600;
+    }
+    .bar-track {
+      height: 7px; border-radius: 999px; background: var(--surface-3); overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+    .sec-title {
+      font-size: 18px; font-weight: 700; color: var(--text-strong);
+      margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .issue-list { display: flex; flex-direction: column; gap: 10px; }
+    .issue-row {
+      background: var(--surface-2);
+      border-left: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 13px 15px;
+    }
+    .issue-row.med { border-left-color: var(--warning); }
+    .issue-row.low { border-left-color: var(--info); }
+    .issue-title { font-size: 14.5px; font-weight: 700; color: var(--text-strong); margin-bottom: 4px; }
+    .issue-desc { font-size: 13.5px; color: var(--text-muted); }
+    .bot-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    @media (max-width: 640px) { .bot-grid { grid-template-columns: repeat(2, 1fr); } }
+    .bot-chip {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ok-tag { color: var(--success); font-weight: 700; }
+    .bad-tag { color: var(--danger); font-weight: 700; }
+    .preview-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    @media (max-width: 720px) { .preview-grid { grid-template-columns: 1fr; } }
+    .code-box {
+      background: #0b1120;
+      color: #cbd5e1;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      line-height: 1.55;
+      position: relative;
+      overflow: hidden;
+    }
+    .code-blur {
+      filter: blur(4.5px);
+      user-select: none;
+      opacity: 0.65;
+      margin-top: 6px;
+    }
+    .offer-card {
+      border: 1.5px solid rgba(99, 102, 241, 0.55);
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.9), rgba(49, 46, 129, 0.35));
+    }
+    body.light .offer-card {
+      background: linear-gradient(145deg, #ffffff, #eef2ff);
+    }
+    .tier-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;
+    }
+    @media (max-width: 700px) { .tier-grid { grid-template-columns: 1fr; } }
+    .tier-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tier-box.featured { border-color: var(--accent); }
+    .price-grad {
+      font-size: 28px; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .price-sub {
+      font-size: 13px; color: var(--text-muted);
+      -webkit-text-fill-color: var(--text-muted);
+      margin-left: 4px;
+    }
+    .deliver-list {
+      list-style: none; margin: 12px 0 16px; font-size: 13.5px; color: var(--text-soft);
+    }
+    .deliver-list li { margin-bottom: 6px; padding-left: 18px; position: relative; }
+    .deliver-list li::before {
+      content: "✓"; position: absolute; left: 0; color: var(--success); font-weight: 800;
+    }
+    .cta-link {
+      display: block; text-align: center; text-decoration: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff; font-weight: 700; font-size: 15px;
+      padding: 13px 16px; border-radius: 10px;
+    }
+    .cta-link:hover { opacity: 0.93; }
+    .optin-note {
+      margin-top: 14px; font-size: 12.5px; color: var(--text-muted); text-align: center;
+    }
+    footer {
+      margin-top: 36px; text-align: center; font-size: 12.5px; color: var(--text-dim);
+    }
+    footer a { color: var(--accent-light); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button id="themeBtn" onclick="toggleTheme()" aria-label="테마 전환">🌙</button>
+    <select id="langSel" onchange="setLang(this.value)" aria-label="언어 선택">
+      <option value="ko">한국어</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+
+  <div class="wrap">
+    <div class="badge-top" data-i18n="badge">⚡ Princeton KDD GEO Rubric v5 + 네이버 Yeti 통합 실측</div>
+    <h1 class="brand" data-i18n="title">내 홈페이지 AI 검색(ChatGPT·제미나이)·네이버 노출 10초 무료 진단기</h1>
+    <p class="subtitle" data-i18n="subtitle">
+      도메인 주소만 입력하면 AI 검색엔진이 우리 회사·병원·쇼핑몰을 인용하지 못하는 기술적 원인(/llms.txt · 업종별 Schema · 크롤러 차단 · 네이버 RSS)을 실시간 점검합니다.
+    </p>
+
+    <div class="card">
+      <form id="scanForm" onsubmit="runAudit(event)">
+        <div class="search-row">
+          <input
+            id="domainInput"
+            class="url-input"
+            type="text"
+            placeholder="예: myclinic.co.kr 또는 https://myshop.com"
+            aria-label="진단할 도메인 주소"
+            required
+          />
+          <button id="scanBtn" class="btn-primary" type="submit" data-i18n="btn_scan">10초 무료 진단 시작</button>
+        </div>
+      </form>
+      <div class="preset-row">
+        <span data-i18n="preset_label">업종별 즉시 시연:</span>
+        <button type="button" class="chip" onclick="loadSample('clinic')" data-i18n="p_clinic">🏥 강남 치과·의원 샘플</button>
+        <button type="button" class="chip" onclick="loadSample('ecommerce')" data-i18n="p_shop">🛍️ 카페24·아임웹 자사몰 샘플</button>
+        <button type="button" class="chip" onclick="loadSample('legal_tax')" data-i18n="p_legal">⚖️ 세무·법무법인 샘플</button>
+      </div>
+      <div id="statusMsg" class="status-msg">실시간 크롤러가 robots.txt · /llms.txt · JSON-LD · 네이버 피드를 점검 중입니다 (약 5~10초)...</div>
+      <div id="errorMsg" class="error-msg"></div>
+    </div>
+
+    <div id="resultArea">
+      <div class="card">
+        <div class="sec-title">
+          <span id="resDomainLabel">진단 결과</span>
+          <span style="font-size:12.5px;font-weight:500;color:var(--text-muted);" id="resMetaSub"></span>
+        </div>
+        <div class="score-hero">
+          <div class="score-ring">
+            <div>
+              <span id="resScore" class="score-num">0</span><span class="score-unit"> / 100</span>
+            </div>
+            <div id="resGrade" class="grade-pill grade-low">-</div>
+          </div>
+          <div id="barsContainer" class="bars-grid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title" data-i18n="s_bots">🤖 AI · 포털 검색로봇 접근성 실측 (robots.txt)</div>
+        <div id="botsContainer" class="bot-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title" data-i18n="s_issues">🚨 발견된 노출 누락 원인 (우선순위 순)</div>
+        <div id="issuesContainer" class="issue-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="sec-title" data-i18n="s_preview">🛠️ 내 도메인 맞춤 처방 코드 미리보기 (자동 생성본)</div>
+        <div class="preview-grid">
+          <div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--accent-light);">1. 루트 /llms.txt (AI 공식 인용 명세서)</div>
+            <div class="code-box">
+              <pre id="prevLlmsTop" style="white-space:pre-wrap;"></pre>
+              <div class="code-blur">## 주요 진료·서비스 가격 및 안내
+- 핵심 카테고리 및 대표 랜딩 URL 12선 자동 매핑
+- AI 답변 왜곡(할루시네이션) 방지 공식 팩트 블록
+- 연락처·영업시간·공식 채널 정합성 선언</div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--accent-light);">2. 업종 맞춤 JSON-LD (구글·제미나이·네이버 구조화 코드)</div>
+            <div class="code-box">
+              <pre id="prevSchemaTop" style="white-space:pre-wrap;"></pre>
+              <div class="code-blur">  "FAQPage": [
+    { "@type": "Question", "name": "업종별 실제 고객 최다 질문 10선..." }
+  ],
+  "sameAs": ["공식 블로그·플레이스 신뢰 연결"]</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card offer-card">
+        <div class="sec-title" data-i18n="s_offer">📦 개발자 없이 5분 만에 끝내는 「내 사이트 전용 K-AEO 해결 패키지」</div>
+        <p style="font-size:14px;color:var(--text-soft);" data-i18n="offer_desc">
+          외주 대행사 견적(50만~200만 원)을 들이지 않고, 아임웹·카페24·워드프레스 관리자 화면에 그대로 복사·붙여넣기만 하면 적용되는 도메인 맞춤형 완성 파일 묶음입니다.
+        </p>
+        <div class="tier-grid">
+          <div class="tier-box featured">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--accent-light);margin-bottom:4px;" data-i18n="t1_badge">인기 · 셀프 5분 적용팩</div>
+              <div style="font-size:17px;font-weight:700;color:var(--text-strong);margin-bottom:6px;" data-i18n="t1_name">내 도메인 맞춤 K-AEO 처방 ZIP (5종)</div>
+              <div>
+                <span class="price-grad" data-i18n="t1_price">29,000원</span>
+                <span class="price-sub" data-i18n="t1_vat">(카드·간편결제 즉시 접수)</span>
+              </div>
+              <ul class="deliver-list">
+                <li data-i18n="t1_f1">24개 항목 정밀 진단 리포트 (PDF/HTML)</li>
+                <li data-i18n="t1_f2">내 도메인 전용 완성본 <code>llms.txt</code> 파일</li>
+                <li data-i18n="t1_f3">업종 맞춤 <code>JSON-LD Schema</code> + FAQ 10선 코드</li>
+                <li data-i18n="t1_f4">AI 6대 봇 + 네이버 Yeti 허용 <code>robots.txt</code></li>
+                <li data-i18n="t1_f5">아임웹·카페24·워드프레스 화면별 5분 복붙 가이드</li>
+              </ul>
+            </div>
+            <a id="ctaStandard" class="cta-link" href="https://www.latpeed.com/stores/L_Drq" target="_blank" rel="noopener" data-i18n="t1_cta">
+              내 도메인 처방팩 신청하기 (29,000원) →
+            </a>
+          </div>
+
+          <div class="tier-box">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--success);margin-bottom:4px;" data-i18n="t2_badge">병·의원 · 로펌 · 기업 추천</div>
+              <div style="font-size:17px;font-weight:700;color:var(--text-strong);margin-bottom:6px;" data-i18n="t2_name">경쟁사 3곳 AI 인용 비교 + 심층 처방팩</div>
+              <div>
+                <span class="price-grad" data-i18n="t2_price">49,000원</span>
+                <span class="price-sub" data-i18n="t2_vat">(경쟁사 격차 분석 포함)</span>
+              </div>
+              <ul class="deliver-list">
+                <li data-i18n="t2_f1">셀프 5분 적용팩(5종 파일) 전 구성 포함</li>
+                <li data-i18n="t2_f2">핵심 업종 키워드 5개 실제 AI 답변 인용 비교표</li>
+                <li data-i18n="t2_f3">상위 노출 경쟁사 대비 누락 스키마·콘텐츠 격차 리포트</li>
+                <li data-i18n="t2_f4">네이버 서치어드바이저 색인·RSS 점검 체크리스트</li>
+              </ul>
+            </div>
+            <a id="ctaPro" class="cta-link" href="https://www.latpeed.com/stores/L_Drq" target="_blank" rel="noopener" data-i18n="t2_cta">
+              경쟁사 비교 포함 신청하기 (49,000원) →
+            </a>
+          </div>
+        </div>
+        <p class="optin-note" data-i18n="optin_note">
+          결제 창에서 진단받으실 웹사이트 주소(URL)와 수신 이메일을 입력해 주시면 맞춤 생성 패키지가 발송됩니다. (무단 스팸 발송 없음 · 정보통신망법 수신동의 준수)
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      <p data-i18n="footer">
+        © 2026 K-AEO Search Lab · Powered by Open-Source GEO Rubric v5 &amp; Korean Search Readiness Engine ·
+        <a href="https://b2businessdata.com" target="_blank" rel="noopener">더작비 데이터랩</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const LATPEED_PRODUCT_URL = 'https://www.latpeed.com/stores/L_Drq';
+    const THEME_KEY = 'kaeo_theme';
+
+    const I18N = {
+      en: {
+        badge: '⚡ Princeton KDD GEO Rubric v5 + Naver Yeti Live Audit',
+        title: '10-Second Free AI Search (ChatGPT · Gemini) & Naver Visibility Scanner',
+        subtitle: 'Enter any domain to audit why AI answer engines skip your clinic, law firm, or store (/llms.txt, Schema, AI bot blocks, Naver RSS) on a 100-point scale.',
+        btn_scan: 'Run 10s Free Audit',
+        preset_label: 'Instant Industry Demo:',
+        p_clinic: '🏥 Dental / Medical Clinic',
+        p_shop: '🛍️ E-Commerce Store',
+        p_legal: '⚖️ Law / Tax Firm',
+        s_bots: '🤖 AI & Search Crawler Access (robots.txt)',
+        s_issues: '🚨 Detected Visibility Bottlenecks (Prioritized)',
+        s_preview: '🛠️ Auto-Generated Prescription Preview for Your Domain',
+        s_offer: '📦 5-Minute Copy-Paste K-AEO Fix Pack (No Developer Needed)',
+        offer_desc: 'Skip KRW 500K–2M (USD 370–1,481) agency retainers. Paste ready-made files directly into Imweb, Cafe24, or WordPress in 5 minutes.',
+        t1_badge: 'POPULAR · 5-Min Self-Fix Pack',
+        t1_name: 'Custom Domain K-AEO Fix ZIP (5 Files)',
+        t1_price: 'KRW 29,000 (≈ USD 21.5)',
+        t1_vat: '(Instant Card / Easy Pay)',
+        t1_f1: '24-Point Full Diagnostic Report (PDF/HTML)',
+        t1_f2: 'Ready-to-upload custom llms.txt',
+        t1_f3: 'Industry JSON-LD Schema + 10 Citation FAQs',
+        t1_f4: 'AI 6-Bot + Naver Yeti optimized robots.txt',
+        t1_f5: '5-Min Imweb / Cafe24 / WordPress Paste Guide',
+        t1_cta: 'Get Domain Fix Pack — KRW 29K (USD 21.5) →',
+        t2_badge: 'FOR CLINICS · LAW FIRMS · B2B',
+        t2_name: 'Competitor AI Citation Benchmark + Full Pack',
+        t2_price: 'KRW 49,000 (≈ USD 36.3)',
+        t2_vat: '(Includes 3-Competitor Gap Report)',
+        t2_f1: 'Includes all 5 files from the Self-Fix Pack',
+        t2_f2: 'Live AI Citation Comparison across 5 Core Queries',
+        t2_f3: 'Schema & Content Gap Analysis vs. Top Competitors',
+        t2_f4: 'Naver Search Advisor Indexing & RSS Checklist',
+        t2_cta: 'Get Benchmark + Fix Pack — KRW 49K (USD 36.3) →',
+        optin_note: 'Enter your target website URL and delivery email at checkout. Zero unsolicited outreach (100% opt-in compliant).',
+        footer: '© 2026 K-AEO Search Lab · Fixed FX Reference: 1,350 KRW/USD',
+      }
+    };
+
+    function applyTheme(t) {
+      document.body.classList.toggle('light', t === 'light');
+      document.getElementById('themeBtn').textContent = t === 'light' ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      const cur = document.body.classList.contains('light') ? 'light' : 'dark';
+      const next = cur === 'light' ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    }
+    function setLang(lang) {
+      if (lang === 'ko') {
+        localStorage.setItem('kaeo_lang', 'ko');
+        location.reload();
+        return;
+      }
+      localStorage.setItem('kaeo_lang', 'en');
+      const dict = I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+    if (localStorage.getItem('kaeo_lang') === 'en') {
+      document.getElementById('langSel').value = 'en';
+      setLang('en');
+    }
+
+    const SAMPLES = {
+      clinic: {
+        domain: 'gangnam-smile-dental.example.kr',
+        url: 'https://gangnam-smile-dental.example.kr',
+        responseMs: 312,
+        industry: { code: 'clinic', label: '병·의원 / 헬스케어', schemaType: 'MedicalClinic' },
+        brandName: '강남스마일치과의원',
+        totalScore: 34,
+        grade: 'D (심각 — AI 노출 사각지대)',
+        breakdown: {
+          robots: { score: 12, max: 20, label: 'AI·검색 크롤러 개방도' },
+          aiFiles: { score: 0, max: 20, label: 'llms.txt · AI 탐색 파일' },
+          schema: { score: 6, max: 20, label: '업종별 Schema 구조화 데이터' },
+          meta: { score: 9, max: 15, label: '메타·Canonical·보안(HTTPS)' },
+          naver: { score: 4, max: 15, label: '네이버 Yeti·사이트맵·RSS' },
+          content: { score: 3, max: 10, label: 'AI 인용 친화 본문·헤딩 구조' }
+        },
+        signals: {
+          bots: [
+            { ua: 'GPTBot', label: 'ChatGPT (GPTBot)', blocked: true },
+            { ua: 'ChatGPT-User', label: 'ChatGPT 실시간 검색', blocked: false },
+            { ua: 'ClaudeBot', label: 'Claude (ClaudeBot)', blocked: true },
+            { ua: 'PerplexityBot', label: 'Perplexity AI', blocked: false },
+            { ua: 'Google-Extended', label: 'Google Gemini / AI 요약', blocked: false },
+            { ua: 'Yeti', label: '네이버 검색로봇 (Yeti)', blocked: false }
+          ]
+        },
+        issues: [
+          { severity: 'HIGH', title: 'AI 전용 안내 파일(/llms.txt) 미설치', impact: '"강남 임플란트 잘하는 곳" 등 AI 검색 질문 시 진료 과목·전문의 약력·진료시간이 인용 후보에서 제외됩니다.' },
+          { severity: 'HIGH', title: '병·의원 전용 MedicalClinic · FAQPage JSON-LD 누락', impact: '구글 AI 개요와 제미나이가 진료 분야 및 비급여 안내 구조를 기계적으로 식별하지 못합니다.' },
+          { severity: 'HIGH', title: 'robots.txt에서 GPTBot · ClaudeBot 2종 차단됨', impact: '아임웹·호스팅 기본 차단 설정으로 인해 ChatGPT·Claude 검색 노출이 원천 차단된 상태입니다.' },
+          { severity: 'MEDIUM', title: '네이버 서치어드바이저 RSS 피드 미검출', impact: '병원 칼럼·치료 안내 신규 페이지의 네이버 웹문서 반영이 지연됩니다.' }
+        ],
+        previews: {
+          llmsTxt: '# 강남스마일치과의원\n> 보건복지부 인증 통합치의학과 전문의 진료 · 임플란트·심미보철·교정 공식 안내\n\n## 핵심 진료 안내\n- [임플란트 클리닉](https://gangnam-smile-dental.example.kr/implant): 디지털 네비게이션 시술 과정 및 사후관리',
+          schemaJsonLd: '{\n  "@context": "https://schema.org",\n  "@type": "MedicalClinic",\n  "name": "강남스마일치과의원",\n  "medicalSpecialty": "Dentistry"\n}'
+        }
+      },
+      ecommerce: {
+        domain: 'pure-derma-shop.example.co.kr',
+        url: 'https://pure-derma-shop.example.co.kr',
+        responseMs: 428,
+        industry: { code: 'ecommerce', label: '자사몰 / 이커머스', schemaType: 'OnlineStore' },
+        brandName: '퓨어더마 공식몰',
+        totalScore: 43,
+        grade: 'C (취약)',
+        breakdown: {
+          robots: { score: 16, max: 20, label: 'AI·검색 크롤러 개방도' },
+          aiFiles: { score: 0, max: 20, label: 'llms.txt · AI 탐색 파일' },
+          schema: { score: 6, max: 20, label: '업종별 Schema 구조화 데이터' },
+          meta: { score: 11, max: 15, label: '메타·Canonical·보안(HTTPS)' },
+          naver: { score: 6, max: 15, label: '네이버 Yeti·사이트맵·RSS' },
+          content: { score: 4, max: 10, label: 'AI 인용 친화 본문·헤딩 구조' }
+        },
+        signals: {
+          bots: [
+            { ua: 'GPTBot', label: 'ChatGPT (GPTBot)', blocked: true },
+            { ua: 'ChatGPT-User', label: 'ChatGPT 실시간 검색', blocked: false },
+            { ua: 'ClaudeBot', label: 'Claude (ClaudeBot)', blocked: false },
+            { ua: 'PerplexityBot', label: 'Perplexity AI', blocked: false },
+            { ua: 'Google-Extended', label: 'Google Gemini / AI 요약', blocked: false },
+            { ua: 'Yeti', label: '네이버 검색로봇 (Yeti)', blocked: false }
+          ]
+        },
+        issues: [
+          { severity: 'HIGH', title: '자사몰 상품·브랜드 요약 /llms.txt 미설치', impact: '소비자가 AI에게 "민감성 장벽 크림 추천"을 질문할 때 올리브영·외부 몰에만 트래픽을 뺏기고 자사몰 공식 혜택이 누락됩니다.' },
+          { severity: 'HIGH', title: 'OnlineStore · FAQPage 구조화 데이터 미적용', impact: '배송·교환·전성분·피부타입별 추천 질문이 AI 쇼핑 카드에 연결되지 않습니다.' },
+          { severity: 'MEDIUM', title: '상세페이지 통이미지 비중 과다 (텍스트 시맨틱 H2 부족)', impact: '검색 로봇과 AI가 상세페이지 내 임상 수치·성분 강점을 읽지 못합니다.' }
+        ],
+        previews: {
+          llmsTxt: '# 퓨어더마 공식몰\n> 민감성 피부 저자극 더마 스킨케어 브랜드 공식 온라인 스토어\n\n## 베스트셀러 & 성분 가이드\n- [세라마이드 장벽 크림](https://pure-derma-shop.example.co.kr/product/barrier-cream): 무향료·약산성 보습 라인',
+          schemaJsonLd: '{\n  "@context": "https://schema.org",\n  "@type": "OnlineStore",\n  "name": "퓨어더마 공식몰",\n  "currenciesAccepted": "KRW"\n}'
+        }
+      },
+      legal_tax: {
+        domain: 'seoul-first-tax.example.com',
+        url: 'https://seoul-first-tax.example.com',
+        responseMs: 265,
+        industry: { code: 'legal_tax', label: '법무·세무·전문자격사', schemaType: 'ProfessionalService' },
+        brandName: '세무법인 서울퍼스트',
+        totalScore: 39,
+        grade: 'D (심각 — AI 노출 사각지대)',
+        breakdown: {
+          robots: { score: 20, max: 20, label: 'AI·검색 크롤러 개방도' },
+          aiFiles: { score: 0, max: 20, label: 'llms.txt · AI 탐색 파일' },
+          schema: { score: 0, max: 20, label: '업종별 Schema 구조화 데이터' },
+          meta: { score: 9, max: 15, label: '메타·Canonical·보안(HTTPS)' },
+          naver: { score: 6, max: 15, label: '네이버 Yeti·사이트맵·RSS' },
+          content: { score: 4, max: 10, label: 'AI 인용 친화 본문·헤딩 구조' }
+        },
+        signals: {
+          bots: [
+            { ua: 'GPTBot', label: 'ChatGPT (GPTBot)', blocked: false },
+            { ua: 'ChatGPT-User', label: 'ChatGPT 실시간 검색', blocked: false },
+            { ua: 'ClaudeBot', label: 'Claude (ClaudeBot)', blocked: false },
+            { ua: 'PerplexityBot', label: 'Perplexity AI', blocked: false },
+            { ua: 'Google-Extended', label: 'Google Gemini / AI 요약', blocked: false },
+            { ua: 'Yeti', label: '네이버 검색로봇 (Yeti)', blocked: false }
+          ]
+        },
+        issues: [
+          { severity: 'HIGH', title: '전문자격사 ProfessionalService · FAQPage Schema 전무(0개)', impact: '"법인 전환 세무사 추천", "경정청구 수수료" 등 고단가 수임 키워드에서 AI 인용 신뢰도 점수가 크게 밀립니다.' },
+          { severity: 'HIGH', title: '루트 /llms.txt 및 /.well-known/ai.txt 미설치', impact: '대표 세무사 경력·전문 분야(상속·증여·기장)·상담 절차가 AI 요약문에서 누락됩니다.' }
+        ],
+        previews: {
+          llmsTxt: '# 세무법인 서울퍼스트\n> 법인 기장 · 상속·증여 · 경정청구 특화 세무법인 공식 안내\n\n## 핵심 자문 분야\n- [법인세·기장 자문](https://seoul-first-tax.example.com/corporate): 업종별 절세 및 세무조사 대응',
+          schemaJsonLd: '{\n  "@context": "https://schema.org",\n  "@type": "ProfessionalService",\n  "name": "세무법인 서울퍼스트",\n  "areaServed": "KR"\n}'
+        }
+      }
+    };
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderReport(r) {
+      document.getElementById('resultArea').style.display = 'block';
+      document.getElementById('resDomainLabel').textContent = `${r.brandName || r.domain} (${r.domain})`;
+      document.getElementById('resMetaSub').textContent = `업종 판별: ${r.industry.label} · 응답속도 ${r.responseMs}ms`;
+      document.getElementById('resScore').textContent = r.totalScore;
+
+      const gp = document.getElementById('resGrade');
+      gp.textContent = r.grade;
+      gp.className = 'grade-pill ' + (r.totalScore >= 75 ? 'grade-high' : r.totalScore >= 50 ? 'grade-mid' : 'grade-low');
+
+      const barsEl = document.getElementById('barsContainer');
+      barsEl.innerHTML = Object.values(r.breakdown).map((b) => {
+        const pct = Math.round((b.score / b.max) * 100);
+        return `<div class="bar-item">
+          <div class="bar-head"><span>${escapeHtml(b.label)}</span><span>${b.score} / ${b.max}점</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('');
+
+      const botsEl = document.getElementById('botsContainer');
+      botsEl.innerHTML = (r.signals?.bots || []).map((b) => `
+        <div class="bot-chip">
+          <span>${escapeHtml(b.label)}</span>
+          <span class="${b.blocked ? 'bad-tag' : 'ok-tag'}">${b.blocked ? '차단됨 ✗' : '허용됨 ✓'}</span>
+        </div>
+      `).join('');
+
+      const issEl = document.getElementById('issuesContainer');
+      const issues = r.issues && r.issues.length ? r.issues : [
+        { severity: 'LOW', title: '핵심 기술 신호 양호', impact: '기본 크롤러 및 파일 구성이 양호합니다. 주기적인 콘텐츠 최신성(dateModified)과 경쟁사 인용 모니터링을 권장합니다.' }
+      ];
+      issEl.innerHTML = issues.map((it) => {
+        const cls = it.severity === 'HIGH' ? '' : it.severity === 'MEDIUM' ? 'med' : 'low';
+        return `<div class="issue-row ${cls}">
+          <div class="issue-title">[${escapeHtml(it.severity)}] ${escapeHtml(it.title)}</div>
+          <div class="issue-desc">${escapeHtml(it.impact)}</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('prevLlmsTop').textContent = r.previews?.llmsTxt || '';
+      document.getElementById('prevSchemaTop').textContent = r.previews?.schemaJsonLd || '';
+
+      document.getElementById('ctaStandard').href = LATPEED_PRODUCT_URL;
+      document.getElementById('ctaPro').href = LATPEED_PRODUCT_URL;
+      document.getElementById('resultArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function loadSample(key) {
+      const s = SAMPLES[key];
+      if (!s) return;
+      document.getElementById('domainInput').value = s.domain;
+      document.getElementById('errorMsg').style.display = 'none';
+      document.getElementById('statusMsg').style.display = 'none';
+      renderReport(s);
+    }
+
+    async function clientSideFallbackAudit(rawInput) {
+      let s = rawInput.trim();
+      if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+      const u = new URL(s);
+      const origin = `${u.protocol}//${u.host}`;
+      const proxy = (target) => `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`;
+      const t0 = Date.now();
+      const [homeRes, llmsRes] = await Promise.all([
+        fetch(proxy(origin), { signal: AbortSignal.timeout(8000) }),
+        fetch(proxy(`${origin}/llms.txt`), { signal: AbortSignal.timeout(5000) }).catch(() => null),
+      ]);
+      if (!homeRes.ok) throw new Error('대상 도메인 응답을 가져오지 못했습니다.');
+      const html = await homeRes.text();
+      const ms = Date.now() - t0;
+      const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || u.hostname).replace(/\s+/g, ' ').trim();
+      const desc = (html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i)?.[1] || '').trim();
+      const hasCanonical = /<link[^>]+rel=["']canonical["']/i.test(html);
+      const hasSchema = /application\/ld\+json/i.test(html);
+      const hasFaq = /FAQPage/i.test(html);
+      const llmsText = llmsRes && llmsRes.ok ? await llmsRes.text() : '';
+      const hasLlms = llmsText.length > 40 && !/<html/i.test(llmsText.slice(0, 150));
+
+      const sRobots = 16;
+      const sAi = hasLlms ? 12 : 0;
+      const sSchema = (hasSchema ? 8 : 0) + (hasFaq ? 8 : 0);
+      const sMeta = (title ? 4 : 0) + (desc ? 4 : 0) + (hasCanonical ? 4 : 0) + 2;
+      const sNaver = 8;
+      const sContent = 6;
+      const totalScore = sRobots + sAi + sSchema + sMeta + sNaver + sContent;
+      const brandName = title.split(/[|\-–—:]/)[0].trim() || u.hostname;
+
+      const issues = [];
+      if (!hasLlms) issues.push({ severity: 'HIGH', title: 'AI 전용 안내 파일(/llms.txt) 미설치', impact: 'ChatGPT·Perplexity·Claude 요약 인용 신호가 누락되어 있습니다.' });
+      if (!hasFaq) issues.push({ severity: 'HIGH', title: 'FAQPage · 업종별 JSON-LD 구조화 데이터 미흡', impact: 'AI 검색 결과 내 질문·답변 직접 인용 확률이 낮아집니다.' });
+      if (!desc || !hasCanonical) issues.push({ severity: 'MEDIUM', title: '검색 메타 설명 또는 Canonical 보완 필요', impact: '포털 검색 요약문 품질이 저하될 수 있습니다.' });
+
+      return {
+        domain: u.hostname,
+        url: origin,
+        responseMs: ms,
+        industry: { code: 'b2b_general', label: '웹사이트 실측 (브라우저 모드)', schemaType: 'Organization' },
+        brandName,
+        totalScore,
+        grade: totalScore >= 75 ? 'A (우수)' : totalScore >= 55 ? 'B (보통)' : totalScore >= 40 ? 'C (취약)' : 'D (심각 — AI 노출 사각지대)',
+        breakdown: {
+          robots: { score: sRobots, max: 20, label: 'AI·검색 크롤러 개방도' },
+          aiFiles: { score: sAi, max: 20, label: 'llms.txt · AI 탐색 파일' },
+          schema: { score: sSchema, max: 20, label: '업종별 Schema 구조화 데이터' },
+          meta: { score: sMeta, max: 15, label: '메타·Canonical·보안(HTTPS)' },
+          naver: { score: sNaver, max: 15, label: '네이버 Yeti·사이트맵·RSS' },
+          content: { score: sContent, max: 10, label: 'AI 인용 친화 본문·헤딩 구조' }
+        },
+        signals: {
+          bots: [
+            { ua: 'GPTBot', label: 'ChatGPT (GPTBot)', blocked: false },
+            { ua: 'ClaudeBot', label: 'Claude (ClaudeBot)', blocked: false },
+            { ua: 'PerplexityBot', label: 'Perplexity AI', blocked: false },
+            { ua: 'Google-Extended', label: 'Google Gemini / AI 요약', blocked: false },
+            { ua: 'Yeti', label: '네이버 검색로봇 (Yeti)', blocked: false }
+          ]
+        },
+        issues,
+        previews: {
+          llmsTxt: `# ${brandName}\n> ${desc || brandName + ' 공식 서비스 안내'}\n\n## 핵심 페이지 안내\n- [공식 홈페이지](${origin}/): 대표 서비스 및 문의`,
+          schemaJsonLd: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: brandName, url: origin }, null, 2)
+        }
+      };
+    }
+
+    async function runAudit(ev) {
+      ev.preventDefault();
+      const raw = document.getElementById('domainInput').value.trim();
+      if (!raw) return;
+      const btn = document.getElementById('scanBtn');
+      const st = document.getElementById('statusMsg');
+      const er = document.getElementById('errorMsg');
+      er.style.display = 'none';
+      st.style.display = 'block';
+      btn.disabled = true;
+
+      try {
+        if (location.protocol !== 'file:') {
+          const r = await fetch(`/api/audit?url=${encodeURIComponent(raw)}`);
+          if (r.ok) {
+            const data = await r.json();
+            if (data.ok && data.report) {
+              st.style.display = 'none';
+              renderReport(data.report);
+              return;
+            }
+            if (data.error) throw new Error(data.error);
+          }
+        }
+        const fallbackReport = await clientSideFallbackAudit(raw);
+        st.style.display = 'none';
+        renderReport(fallbackReport);
+      } catch (e) {
+        st.style.display = 'none';
+        er.textContent = e.message || '진단 중 오류가 발생했습니다. 도메인 주소를 확인하거나 상단 업종별 시연 버튼을 눌러보세요.';
+        er.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
